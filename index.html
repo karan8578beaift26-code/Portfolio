@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Karan Kumar's student portfolio — CSE, programming and web development.">
+  <title>Karan Kumar | Portfolio</title>
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --surface: #ffffff;
+      --text: #171717;
+      --muted: #686868;
+      --line: #e5e5e2;
+      --accent: #315c4c;
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(247,247,245,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav {
+      min-height: 70px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .logo { font-weight: 800; letter-spacing: -.06em; font-size: 1.25rem; }
+    .nav-links { display: flex; gap: 25px; color: var(--muted); font-size: .9rem; }
+    .nav-links a:hover, .text-link:hover { color: var(--accent); }
+    .hero {
+      min-height: 590px; display: grid; align-items: center;
+      grid-template-columns: 1.4fr .8fr; gap: 55px; padding: 85px 0;
+    }
+    .eyebrow {
+      color: var(--accent); font-size: .78rem; font-weight: 750;
+      letter-spacing: .16em; text-transform: uppercase;
+    }
+    h1 { font-size: clamp(3.3rem, 8vw, 6.6rem); line-height: .98; letter-spacing: -.075em; margin: 18px 0 24px; }
+    .hero p { max-width: 590px; color: var(--muted); font-size: 1.1rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 19px; border: 1px solid var(--text); border-radius: 4px;
+      font-weight: 650; font-size: .9rem; transition: .2s ease;
+    }
+    .btn.primary { background: var(--text); color: white; }
+    .btn:hover { transform: translateY(-2px); }
+    .hero-card {
+      min-height: 330px; background: #e8ece7; border-radius: 8px;
+      display: grid; place-items: center; padding: 30px; text-align: center;
+    }
+    .monogram {
+      width: 170px; height: 170px; border: 1px solid #b9c5bb;
+      border-radius: 50%; display: grid; place-items: center;
+      font-size: 4rem; letter-spacing: -.1em; font-weight: 750; color: var(--accent);
+    }
+    .hero-card small { display: block; margin-top: 22px; color: #52635a; letter-spacing: .12em; text-transform: uppercase; }
+    section { padding: 78px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; gap: 20px; align-items: end; margin-bottom: 34px; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.06em; line-height: 1.1; margin: 8px 0 0; }
+    .section-note { max-width: 390px; color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+    .about-grid p { color: var(--muted); margin-top: 0; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .fact { padding: 18px 0; border-top: 1px solid var(--line); }
+    .fact strong { display: block; font-size: 1.05rem; }
+    .fact span { color: var(--muted); font-size: .9rem; }
+    .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .skill {
+      background: var(--surface); border: 1px solid var(--line);
+      padding: 22px; border-radius: 5px; min-height: 115px;
+    }
+    .skill strong { display: block; font-size: 1.1rem; }
+    .skill span { color: var(--muted); font-size: .85rem; }
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .project {
+      background: var(--surface); border: 1px solid var(--line);
+      padding: 26px; border-radius: 5px; min-height: 190px;
+    }
+    .project .number { color: var(--accent); font-size: .8rem; font-weight: 750; }
+    .project h3 { margin: 13px 0 8px; font-size: 1.25rem; }
+    .project p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .tag {
+      display: inline-block; margin-top: 17px; padding: 4px 9px;
+      border: 1px solid var(--line); border-radius: 99px;
+      color: var(--muted); font-size: .76rem;
+    }
+    .cert {
+      display: flex; justify-content: space-between; gap: 20px;
+      align-items: center; background: var(--surface);
+      border: 1px solid var(--line); padding: 25px; border-radius: 5px;
+    }
+    .cert p { margin: 5px 0 0; color: var(--muted); }
+    .contact {
+      background: #e8ece7; border-radius: 7px; padding: 45px;
+      display: flex; justify-content: space-between; align-items: center; gap: 25px;
+    }
+    .contact p { color: #52635a; margin-bottom: 0; }
+    .contact .btn { background: var(--text); color: white; border-color: var(--text); white-space: nowrap; }
+    footer { padding: 25px 0; color: var(--muted); font-size: .85rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 15px; }
+    @media (max-width: 760px) {
+      .nav-links { gap: 13px; font-size: .8rem; }
+      .hero { grid-template-columns: 1fr; min-height: auto; padding: 70px 0; gap: 35px; }
+      .hero-card { min-height: 250px; }
+      .monogram { width: 125px; height: 125px; font-size: 3rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 20px; }
+      .skills { grid-template-columns: repeat(2, 1fr); }
+      .section-head { display: block; }
+      .section-note { margin-top: 15px; }
+      .contact { display: block; padding: 30px; }
+      .contact .btn { margin-top: 22px; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 28px, var(--max)); }
+      nav { align-items: flex-start; flex-direction: column; justify-content: center; padding: 13px 0; gap: 8px; }
+      .nav-links { flex-wrap: wrap; }
+      .projects { grid-template-columns: 1fr; }
+      .cert { align-items: flex-start; flex-direction: column; }
+      footer .wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="logo" href="#home">KK.</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">Student · Developer · Learner</div>
+        <h1>Hi, I'm<br>Karan Kumar.</h1>
+        <p>I'm a first-year Computer Science student exploring programming, web development and the world of technology. I enjoy learning by building and improving one project at a time.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">View my work</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div>
+          <div class="monogram">KK</div>
+          <small>Curious by nature</small>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">01 / About</div><h2>A little about me.</h2></div>
+          <p class="section-note">A student building a strong foundation in computer science and practical development.</p>
+        </div>
+        <div class="about-grid">
+          <p>I'm currently pursuing B.Tech in Computer Science. I'm developing my programming fundamentals and learning how to turn ideas into useful digital experiences. My current focus is strengthening my coding skills and creating projects that demonstrate what I learn.</p>
+          <div class="facts">
+            <div class="fact"><strong>B.Tech CSE</strong><span>Undergraduate student</span></div>
+            <div class="fact"><strong>Abohar, Punjab</strong><span>Based in India</span></div>
+            <div class="fact"><strong>Programming</strong><span>Current learning focus</span></div>
+            <div class="fact"><strong>Web development</strong><span>Exploring and building</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">02 / Skills</div><h2>Tools I'm learning.</h2></div>
+          <p class="section-note">My current technical toolkit. I'll keep adding skills as I gain experience.</p>
+        </div>
+        <div class="skills">
+          <div class="skill"><strong>C</strong><span>Programming fundamentals</span></div>
+          <div class="skill"><strong>Python</strong><span>Programming</span></div>
+          <div class="skill"><strong>HTML</strong><span>Web structure</span></div>
+          <div class="skill"><strong>CSS</strong><span>Web styling</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">03 / Projects</div><h2>Things I've built.</h2></div>
+          <p class="section-note">Replace these starter cards with your real projects, GitHub links and short descriptions.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <div class="number">PROJECT 01</div>
+            <h3>My First Webpage</h3>
+            <p>A simple webpage created while learning HTML and CSS. Add a screenshot and GitHub Pages link when ready.</p>
+            <span class="tag">HTML · CSS</span>
+          </article>
+          <article class="project">
+            <div class="number">PROJECT 02</div>
+            <h3>Python Practice Programs</h3>
+            <p>A collection of small programs created to practise Python basics, logic and problem-solving.</p>
+            <span class="tag">Python</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">04 / Learning</div><h2>Certification.</h2></div>
+        </div>
+        <div class="cert">
+          <div>
+            <strong>Programming in Python</strong>
+            <p>Completed certification · Add issuing organization and year if applicable.</p>
+          </div>
+          <span class="tag">Python</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <div class="eyebrow">05 / Contact</div>
+            <h2>Let's connect.</h2>
+            <p>Have an opportunity, idea or project to discuss? Send me an email.</p>
+          </div>
+          <a class="btn" href="mailto:Karansoniabh786@gmail.com">Email me ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Karan Kumar</span>
+      <span>Designed and built with HTML & CSS.</span>
+    </div>
+  </footer>
+</body>
+</html>
